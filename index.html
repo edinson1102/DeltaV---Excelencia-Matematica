@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeltaV  - Excelencia Matemática 🇻🇪</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.6s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Estética Tricolor Venezolana */
+        .ven-nav { background: #ffcc00; border-bottom: 6px solid #ce1126; }
+        .hero-section { background: #0038a8; border-bottom: 12px solid #ffcc00; color: white; position: relative; overflow: hidden; }
+        .ven-stars { color: white; letter-spacing: 10px; text-shadow: 0 0 10px rgba(255,255,255,0.8); font-size: 1.2rem; }
+
+        /* Glosario Tooltips */
+        .term-highlight { border-bottom: 2px dashed #ce1126; cursor: help; color: #0038a8; font-weight: 700; position: relative; }
+        .term-highlight:hover::after {
+            content: attr(data-definition); position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+            background: #1e293b; color: #fff; padding: 12px; border-radius: 10px; width: 240px; font-size: 11px; z-index: 100;
+            font-weight: 400; box-shadow: 0 10px 20px rgba(0,0,0,0.3); line-height: 1.4; pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <nav class="ven-nav sticky top-0 z-50 shadow-xl">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2" onclick="switchTab('inicio')" style="cursor:pointer">
+                <span class="text-3xl">🇻🇪</span>
+                <h1 class="text-xl md:text-2xl font-black text-[#0038a8] uppercase italic tracking-tighter">Delta V <span class="text-[#ce1126]">- Excelencia Matemática 🇻🇪</span></h1>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <button onclick="switchTab('clima')" class="text-[#ce1126] font-black text-xs uppercase hover:scale-110 transition">🌍 Eco-Mates</button>
+                <button onclick="switchTab('temario')" class="text-[#0038a8] font-black text-xs uppercase hover:underline">Temario</button>
+                <button onclick="switchTab('ocr')" class="bg-[#0038a8] text-white px-5 py-2 rounded-xl text-[10px] font-bold uppercase shadow-lg hover:bg-blue-800">IA Solver</button>
+            </div>
+            <div class="md:hidden flex space-x-3">
+                <button onclick="switchTab('clima')" class="text-xs font-black">🌍</button>
+                <button onclick="switchTab('ocr')" class="bg-[#0038a8] text-white px-2 py-1 rounded text-[10px]">IA</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="inicio" class="tab-content active hero-section py-28 text-center">
+            <div class="container mx-auto px-4 relative z-10">
+                <p class="ven-stars mb-6">★ ★ ★ ★ ★ ★ ★ ★</p>
+                <h2 class="text-5xl md:text-8xl font-black uppercase italic mb-6 leading-tight">Matemática <br><span class="text-[#ffcc00]">Ciencia y Tecnologia</span></h2>
+                <p class="text-blue-100 max-w-2xl mx-auto mb-12 text-lg md:text-xl font-light italic">Plataforma de modelado matemático interactivo para estudiantes de 5to Año.</p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button onclick="switchTab('clima')" class="bg-[#ffcc00] text-[#0038a8] px-12 py-5 rounded-2xl font-black shadow-2xl hover:scale-105 transition uppercase italic">Abrir Simulador</button>
+                    <button onclick="switchTab('temario')" class="bg-white/10 border-2 border-white px-12 py-5 rounded-2xl font-black hover:bg-white/20 transition uppercase italic">Estudiar Temas</button>
+                </div>
+            </div>
+            <span class="absolute -right-20 -bottom-20 text-[350px] opacity-10 pointer-events-none">🇻🇪</span>
+        </section>
+
+        <section id="clima" class="tab-content container mx-auto px-4 py-16">
+            <header class="text-center mb-12">
+                <div class="inline-block bg-yellow-400 text-blue-900 px-6 py-1 rounded-full text-xs font-black uppercase mb-4 shadow-md italic">🌳 Proyecto Araguaney</div>
+                <h2 class="text-4xl md:text-5xl font-black text-[#0038a8] uppercase italic tracking-tighter">Laboratorio Climático</h2>
+            </header>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-[3rem] shadow-xl border-t-8 border-[#ffcc00]">
+                    <h3 class="font-black text-[#0038a8] uppercase mb-6 italic flex items-center">⚙️ Selección de Modelo</h3>
+                    <div class="space-y-4">
+                        <label class="block p-4 border-2 rounded-2xl cursor-pointer hover:bg-yellow-50 transition border-[#0038a8] bg-yellow-50/20">
+                            <input type="radio" name="m" value="log" checked onchange="updateClima()" class="accent-[#0038a8]"> 
+                            <span class="text-sm font-black ml-2 uppercase">Logarítmico (IPCC)</span>
+                        </label>
+                        <label class="block p-4 border-2 rounded-2xl cursor-pointer hover:bg-slate-50 transition">
+                            <input type="radio" name="m" value="lin" onchange="updateClima()" class="accent-[#0038a8]"> 
+                            <span class="text-sm font-black ml-2 uppercase">Lineal (Constante)</span>
+                        </label>
+                        <label class="block p-4 border-2 rounded-2xl cursor-pointer hover:bg-red-50 transition">
+                            <input type="radio" name="m" value="exp" onchange="updateClima()" class="accent-[#ce1126]"> 
+                            <span class="text-sm font-black ml-2 uppercase text-red-600">Exponencial (Feedback)</span>
+                        </label>
+                    </div>
+                    <div class="mt-12">
+                        <p class="text-[10px] font-black text-gray-400 uppercase mb-3 tracking-widest">Línea de tiempo ($t$):</p>
+                        <input type="range" id="yearSlider" min="2024" max="2100" value="2050" class="w-full h-3 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-[#ce1126]" oninput="updateClima()">
+                        <p id="yearDisplay" class="text-5xl font-black text-[#0038a8] text-center mt-6 italic underline decoration-[#ffcc00]">2050</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-8 rounded-[3.5rem] shadow-2xl h-[450px] border-b-[16px] border-[#0038a8] relative">
+                        <canvas id="climaChart"></canvas>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div id="procedimiento" class="bg-slate-900 text-[#ffcc00] p-8 rounded-[2rem] font-mono text-center flex items-center justify-center text-lg shadow-2xl border-l-8 border-[#ffcc00] min-h-[120px]">
+                            </div>
+                        <div class="bg-white p-8 rounded-[2rem] border-r-[12px] border-[#ce1126] shadow-xl text-center flex flex-col justify-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase mb-2">Aumento Térmico Global</p>
+                            <p id="tempDisplay" class="text-7xl font-black text-[#0038a8] italic">+1.45°C</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="temario" class="tab-content container mx-auto px-4 py-16">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <button onclick="showTopic('funciones')" class="w-full text-left p-6 bg-white shadow-lg rounded-2xl font-black text-xs uppercase border-l-8 border-[#ffcc00] hover:bg-yellow-50 transition italic">1. Funciones Reales</button>
+                    <button onclick="showTopic('sistemas')" class="w-full text-left p-6 bg-white shadow-lg rounded-2xl font-black text-xs uppercase border-l-8 border-[#0038a8] hover:bg-blue-50 transition italic">2. Sistemas 3x3</button>
+                    <button onclick="showTopic('limites')" class="w-full text-left p-6 bg-white shadow-lg rounded-2xl font-black text-xs uppercase border-l-8 border-[#ce1126] hover:bg-red-50 transition italic">3. Límites</button>
+                    <button onclick="showTopic('derivadas')" class="w-full text-left p-6 bg-white shadow-lg rounded-2xl font-black text-xs uppercase border-l-8 border-slate-400 hover:bg-slate-100 transition italic">4. Derivadas</button>
+                    <button onclick="showTopic('integrales')" class="w-full text-left p-6 bg-white shadow-lg rounded-2xl font-black text-xs uppercase border-l-8 border-slate-900 hover:bg-slate-200 transition italic">5. Integrales</button>
+                </div>
+                <div id="content-viewer" class="lg:col-span-3 bg-white p-12 rounded-[4rem] shadow-2xl min-h-[600px] border-b-[20px] border-slate-100">
+                    <div id="topic-display" class="h-full flex flex-col items-center justify-center text-slate-300 italic uppercase font-black tracking-[0.3em] text-center">
+                        <span class="text-8xl mb-6">🛡️</span><br>Selecciona una unidad de 5to año
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ocr" class="tab-content max-w-5xl mx-auto px-4 py-16">
+            <div class="bg-[#0038a8] p-12 rounded-[4rem] text-white shadow-2xl border-t-[12px] border-[#ce1126] relative">
+                <h2 class="text-4xl font-black uppercase italic mb-10 text-center text-[#ffcc00]">IA Vision Solver 🤖</h2>
+                <div class="bg-white p-10 rounded-[3rem] text-slate-800 shadow-inner">
+                    <input type="file" id="ocrInput" class="hidden" onchange="handleOCR(this.files[0])" accept="image/*">
+                    <label for="ocrInput" class="block border-4 border-dashed border-blue-100 p-20 text-center rounded-[2.5rem] cursor-pointer hover:bg-slate-50 transition group">
+                        <span class="text-8xl block mb-6 group-hover:scale-110 transition">📸</span>
+                        <p class="text-2xl font-black uppercase text-[#0038a8] italic">Escanear Cuaderno</p>
+                        <p class="text-xs text-slate-400 mt-2">Sube una foto clara de tu ejercicio matemático</p>
+                    </label>
+
+                    <div id="ocr-loading" class="hidden mt-8 text-center">
+                        <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden mb-4 shadow-inner">
+                            <div id="ocr-bar" class="bg-[#ffcc00] h-full transition-all duration-300"></div>
+                        </div>
+                        <p class="font-black text-[#0038a8] text-xs uppercase animate-pulse">Procesando Red Neuronal...</p>
+                    </div>
+
+                    <div id="ocr-results" class="hidden mt-10 space-y-8 animate-fadeIn">
+                        <div id="raw-text-box" contenteditable="true" class="p-8 bg-slate-900 text-[#ffcc00] rounded-3xl font-mono text-3xl shadow-2xl outline-none border-l-8 border-[#ffcc00]"></div>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="renderChart()" class="flex-1 bg-[#0038a8] text-white py-6 rounded-2xl font-black uppercase italic shadow-xl hover:scale-[1.02] transition tracking-widest">
+                                Graficar Solución
+                            </button>
+                            <a id="wolfram-link" target="_blank" href="#" class="flex-1 bg-[#ff7e00] text-white py-6 rounded-2xl font-black uppercase italic shadow-xl hover:bg-[#e67200] transition text-center flex items-center justify-center tracking-widest">
+                                Wolfram Alpha ↗
+                            </a>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-8 rounded-[3rem] border-4 border-double border-slate-200">
+                            <canvas id="solutionChart" class="max-h-80"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <span class="absolute left-6 bottom-6 text-white/20 font-black text-xs uppercase tracking-[0.5em]">Delta V Tech</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white py-12 border-t-8 border-slate-100 text-center">
+        <div class="flex justify-center items-center space-x-8 opacity-40 grayscale hover:grayscale-0 transition duration-500">
+            <span class="text-4xl">🇻🇪</span>
+            <span class="text-4xl">🌳</span>
+            <span class="text-4xl">🛡️</span>
+        </div>
+        <p class="text-[10px] font-black text-slate-400 mt-8 uppercase tracking-[0.4em]">Delta V: Eco-Sistemas • Matemática 5to Año • 2026</p>
+    </footer>
+
+    <script>
+        // --- BASE DE DATOS DEL TEMARIO ---
+        const mathData = {
+            funciones: { 
+                title: "Funciones Reales", 
+                theory: "Análisis de <span class='term-highlight' data-definition='Conjunto de valores de entrada (x) para los que la función está definida.'>Dominios</span> y <span class='term-highlight' data-definition='Conjunto de todos los valores de salida (y) posibles.'>Rangos</span>.", 
+                example: "$$f(x) = \\sqrt{x-1} \\implies x \\geq 1$$", 
+                video: "https://www.youtube.com/embed/Ll7xfe3HoZE" 
+            },
+            sistemas: { 
+                title: "Sistemas 3x3", 
+                theory: "Resolución mediante <span class='term-highlight' data-definition='Esquema de números que permite resolver sistemas usando determinantes.'>Método de Cramer</span>.", 
+                example: "$$\\Delta = \\begin{vmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{vmatrix}$$", 
+                video: "https://www.youtube.com/embed/l0m86L-v28M" 
+            },
+            limites: { 
+                title: "Límites", 
+                theory: "Estudio del comportamiento funcional y resolución de <span class='term-highlight' data-definition='Resultados como 0/0 o infinito/infinito que requieren técnicas de álgebra.'>Indeterminaciones</span>.", 
+                example: "$$\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x = e$$", 
+                video: "https://www.youtube.com/embed/o2itax7V_L8" 
+            },
+            derivadas: { 
+                title: "Derivadas", 
+                theory: "Cálculo de la <span class='term-highlight' data-definition='La rapidez con la que cambia el valor de una función en un punto dado.'>Razón de Cambio</span> instantánea.", 
+                example: "$$\\frac{d}{dx}[x^n] = n \\cdot x^{n-1}$$", 
+                video: "https://www.youtube.com/embed/uK4-s0ojHFg" 
+            },
+            integrales: { 
+                title: "Integrales", 
+                theory: "El proceso inverso a la derivada para hallar el <span class='term-highlight' data-definition='Superficie total comprendida entre la gráfica de la función y el eje X.'>Área bajo la curva</span>.", 
+                example: "$$\\int_a^b f(x) dx = F(b) - F(a)$$", 
+                video: "https://www.youtube.com/embed/d7Y9W6uRre0" 
+            }
+        };
+
+        // --- NAVEGACIÓN ---
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'clima') setTimeout(updateClima, 200);
+            window.scrollTo(0,0);
+        }
+
+        function showTopic(key) {
+            const d = mathData[key];
+            document.getElementById('topic-display').innerHTML = `
+                <div class="animate-fadeIn">
+                    <h2 class="text-4xl font-black text-[#0038a8] mb-8 uppercase italic border-b-8 border-[#ffcc00] inline-block">${d.title}</h2>
+                    <div class="grid md:grid-cols-2 gap-10 text-left">
+                        <div>
+                            <div class="p-8 bg-slate-50 rounded-3xl mb-6 shadow-inner font-medium text-slate-700 text-lg leading-relaxed">${d.theory}</div>
+                            <div class="bg-slate-900 text-[#ffcc00] p-10 rounded-[2.5rem] font-mono text-center text-3xl shadow-2xl">${d.example}</div>
+                        </div>
+                        <iframe class="w-full aspect-video rounded-[2.5rem] shadow-2xl border-8 border-white" src="${d.video}" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>`;
+            if(window.MathJax) MathJax.typesetPromise();
+        }
+
+        // --- ECO-MATES (SIMULADOR) ---
+        function updateClima() {
+            const year = parseInt(document.getElementById('yearSlider').value);
+            const t = year - 2024;
+            const model = document.querySelector('input[name="m"]:checked').value;
+            let temp = 0, formulaHtml = "";
+
+            if(model === 'log') {
+                const C_futuro = 420 * Math.pow(1.011, t);
+                temp = 1.1 + (3.0 * (Math.log(C_futuro / 420) / Math.log(2)));
+                formulaHtml = `$$\\Delta T = 3.0 \\cdot \\log_2\\left(\\frac{C}{420}\\right) = ${temp.toFixed(2)}°C$$`;
+            } else if(model === 'lin') {
+                temp = 1.1 + (0.025 * t);
+                formulaHtml = `$$T(t) = 1.1 + 0.025 \\cdot ${t} = ${temp.toFixed(2)}°C$$`;
+            } else {
+                temp = 1.1 * Math.pow(1.028, t);
+                formulaHtml = `$$T(t) = 1.1 \\cdot (1.028)^{${t}} = ${temp.toFixed(2)}°C$$`;
+            }
+
+            document.getElementById('yearDisplay').innerText = year;
+            document.getElementById('tempDisplay').innerText = `+${temp.toFixed(2)}°C`;
+            document.getElementById('procedimiento').innerHTML = formulaHtml;
+            if(window.MathJax) MathJax.typesetPromise();
+            renderClimaChart(model);
+        }
+
+        function renderClimaChart(m) {
+            const ctx = document.getElementById('climaChart').getContext('2d');
+            if(window.cObj) window.cObj.destroy();
+            const ys = [], ds = [];
+            for(let i=2024; i<=2100; i+=5) {
+                ys.push(i); let tv = i-2024;
+                if(m==='log') ds.push(1.1 + (3 * (Math.log((420 * Math.pow(1.011, tv))/420)/Math.log(2))));
+                else if(m==='lin') ds.push(1.1 + (0.025 * tv));
+                else ds.push(1.1 * Math.pow(1.028, tv));
+            }
+            window.cObj = new Chart(ctx, { 
+                type: 'line', 
+                data: { 
+                    labels: ys, 
+                    datasets: [{ 
+                        data: ds, 
+                        borderColor: '#ce1126', 
+                        tension: 0.4, 
+                        fill: true, 
+                        backgroundColor: 'rgba(206,17,38,0.05)', 
+                        borderWidth: 6,
+                        pointRadius: 0
+                    }] 
+                }, 
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } } 
+            });
+        }
+
+        // --- IA SOLVER (OCR + WOLFRAM) ---
+        async function handleOCR(f) {
+            const load = document.getElementById('ocr-loading'), 
+                  res = document.getElementById('ocr-results'), 
+                  bar = document.getElementById('ocr-bar'),
+                  wolfLink = document.getElementById('wolfram-link');
+
+            load.classList.remove('hidden'); res.classList.add('hidden'); bar.style.width = "0%";
+
+            const worker = await Tesseract.createWorker({ 
+                logger: m => { if(m.status==='recognizing text') bar.style.width=(m.progress*100)+"%"; } 
+            });
+            await worker.loadLanguage('eng'); 
+            await worker.initialize('eng');
+            const { data: { text } } = await worker.recognize(f);
+            await worker.terminate();
+
+            const clean = text.replace(/\s+/g, "").toLowerCase() || "x^2";
+            document.getElementById('raw-text-box').innerText = clean;
+            
+            // CONEXIÓN A WOLFRAM
+            wolfLink.href = `https://www.wolframalpha.com/input/?i=${encodeURIComponent(clean)}`;
+            
+            load.classList.add('hidden'); res.classList.remove('hidden');
+        }
+
+        function renderChart() {
+            let q = document.getElementById('raw-text-box').innerText.replace(/[^x0-9\+\-\*\/\^\(\)\.]/g, "");
+            const ctx = document.getElementById('solutionChart').getContext('2d');
+            if(window.solChart) window.solChart.destroy();
+            const l = [], d = [];
+            for(let x=-5; x<=5; x+=0.5) { 
+                l.push(x); 
+                try { 
+                    let f = q.replace(/x\^2/g, `(${x}**2)`).replace(/x/g,`(${x})`).replace(/\^/g,'**'); 
+                    d.push(eval(f)); 
+                } catch(e) { d.push(null); } 
+            }
+            window.solChart = new Chart(ctx, { 
+                type: 'line', 
+                data: { 
+                    labels: l, 
+                    datasets: [{ label: q, data: d, borderColor: '#0038a8', borderWidth: 4, tension: 0.3, pointBackgroundColor: '#ce1126' }] 
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        window.onload = () => { updateClima(); showTopic('funciones'); };
+    </script>
+</body>
+</html>
